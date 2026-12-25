@@ -1,72 +1,73 @@
-# BriefReady
+BriefReady
 
-**Stop guessing what your client really meant.**
+Turns a client's rough request into a draft brief that separates what was said from what still needs an answer.
 
-- Live app: https://satya120108.github.io/BriefReady-stacknova/
-- Source code: https://github.com/Satya120108/BriefReady-stacknova
+Live site: https://satya120108.github.io/BriefReady-stacknova
+Team: STACKNOVA (solo), Talla Satya Saketh
 
-BriefReady turns a vague client request into a draft project brief. Paste what the client wrote, and it separates:
+The problem
 
-- **Confirmed:** clearly stated, shown with the client's exact quote
-- **Unclear:** vague wording such as "modern" or "ASAP", shown with a reason
-- **Missing:** important decisions the request never mentions
+"Make me a website ASAP" does not say which pages, which features, what deadline or what "done" means. Guessing leads to disputes and unpaid work. BriefReady is for freelancers, small studios and early-career developers.
 
-It then drafts an editable brief (Confirmed points only), a deliverables checklist and a ranked list of questions for the client. It never fills a gap by guessing.
+How it works
+Paste the client's request and review it.
+Each point is labelled Confirmed (with the client's words), Unclear or Missing.
+Send the questions, then add the client's answers.
+Save the agreed brief and check later messages for new work.
+Features
 
-Built for solo freelancers, small studios and early-career developers. Team STACKNOVA, Round 2 build.
+Round 3 improvements
 
-## Try it in 30 seconds
+Client reply update with a change log
+Optional AI analysis (Gemini), with every quote checked against the request and the rule engine as backup
+Agreed brief snapshot, scope alerts and .txt download
 
-1. Open the live app. No login or install is needed.
-2. Click **Try a sample now**, or paste your own request and click **Review request**.
-3. Read the highlighted request, the labelled findings and the clarity score.
-4. Relabel or dismiss any finding that looks wrong.
-5. Edit the brief, checklist and questions in the tabs, then use the copy buttons.
+Also added: client answer link, WhatsApp sharing, ready-to-start verdict, 20-request test lab, PDF export, light and dark themes, Ctrl+Enter.
 
-## Features
+Run it
 
-- One-click review with Confirmed, Unclear and Missing labels, each with the client's exact quote and a reason
-- Verifier that checks every quote against the original text; a quote that is not found can never stay Confirmed
-- Highlighted original request beside the findings, and a live clarity score
-- Vague-word lexicon (about 60 terms) and missing-decision checklists for 8 project types: website, app, logo, design, video, writing, dashboard, API
-- Editable draft brief, deliverables checklist and ranked client questions, in tabs with copy and regenerate buttons
-- Relabel, dismiss or restore any finding; a Missing point cannot be marked Confirmed
-- Four sample requests: bakery website, logo, mobile app, video promo
-- Emails and phone numbers are redacted before analysis; work is autosaved in your browser
-- Landing page with sticky menu, hero example, "How it works", "Why it's different" and a limits box
-- Responsive layout, keyboard access, light and dark mode, and reduced-motion support
+Open index.html in a browser. No install or login is needed. For AI analysis, paste your own Gemini API key into the page. Never commit a key.
 
-## How it works
+Technology
 
-```
-paste request -> redact() -> analyze() -> verify() -> gen() -> editable brief, checklist, questions
-```
+Plain HTML, CSS and JavaScript, hosted on GitHub Pages. No libraries.
 
-- `redact()` replaces emails and phone numbers with placeholders.
-- `analyze()` proposes labelled points using patterns, the lexicon and per-project-type checklists.
-- `verify()` checks that each quote appears in the original text and downgrades any that do not.
-- `gen()` builds the brief, checklist and questions.
+File	Purpose
+index.html	Page structure
+style.css	Design and themes
+app.js	Rule engine, quote checker, brief and questions
+features.js	The three Round 3 improvements
+views.js	Pages, answer link, verdict, test lab, export
 
-Everything runs in the browser. There is no server, no database, no account and no network request. Work is saved only in your own browser.
+External services: Gemini API (only if you add a key) and WhatsApp share links (only if you click them).
 
-## Tech
+Testing
+Headless browser checks: pages, theme, Ctrl+Enter, verdict, answer link round trip, scope alert, PDF preparation and test lab ran with no page errors. No sideways scrolling at 375 px.
+Test lab: 67 of 69 expected labels matched, with no unsupported Confirmed points. Missed: "video" (promo video request) and "site" (booking site request).
+The 20 requests and expected labels were written with AI help. This is not real-world accuracy.
+Fixes made in Round 3
+A second review could miss dates or statements.
+The tool section could stay invisible on a long page.
+Dates such as 15-03-2027 were hidden as phone numbers.
+Privacy, security and responsible design
+No accounts and no server of ours. Work is saved in your browser, so clear it on shared devices.
+Emails and phone numbers are redacted before analysis. Names are not.
+With AI on, the redacted text goes to Google, which may store it.
+The app does not save the API key. Client text is shown as text, not HTML.
+An answer link contains your questions, so send it only to that client.
+Every brief is a draft for a person to check.
+Accessibility
 
-- One self-contained `index.html` with plain JavaScript and CSS
-- No libraries, no APIs, no datasets, no templates and no AI model at runtime
-- The word lists, checklists and sample requests were written by the team
-- Hosted on GitHub Pages
+Labels use words as well as colour, and reduced-motion preferences are respected.
 
-## Run it locally
+Known limitations
 
-Download `index.html` and open it in any modern browser. No build step is needed.
+English only in practice. Rules can miss or over-flag wording. Scope alerts rely on keywords.
 
-## Known limits
+Roadmap
 
-- The analyser is rule-based and English-only, so it can over-label or miss unusual wording. Check every finding.
-- It does not set prices, write contracts, judge feasibility or talk to the client.
-- No AI analysis, no text-file download and no automatic test suite yet.
-- User testing is not finished, so accuracy on real requests has not been measured.
+A server proxy so AI needs no user key, screenshot import, Indian languages and team checklists.
 
-## Team
+Contribution and AI disclosure
 
-STACKNOVA (team of 1): Talla Satya Saketh
+Talla Satya Saketh is the only team member.
