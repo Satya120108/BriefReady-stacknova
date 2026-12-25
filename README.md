@@ -3,6 +3,7 @@ BriefReady
 Turns a client's rough request into a draft brief that separates what was said from what still needs an answer.
 
 Live site: https://satya120108.github.io/BriefReady-stacknova
+
 Team: STACKNOVA (solo), Talla Satya Saketh
 
 The problem
