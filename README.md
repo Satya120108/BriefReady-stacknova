@@ -68,6 +68,6 @@ Roadmap
 
 A server proxy so AI needs no user key, screenshot import, Indian languages and team checklists.
 
-Contribution and AI disclosure
+Contribution 
 
-Talla Satya Saketh is the only team member.
+Talla Satya Saketh is the only team member and completed the workflow of website.
